@@ -47,6 +47,8 @@ public class TokenUtil {
 				return createJwt(userName, clientId, userId, roleId, orgId, warehouseId, sessionId, language);
 			}
 		} catch (Exception e) {
+			e.printStackTrace();
+			org.compiere.util.CLogger.get().severe("Failed to generate JWT token: " + e.getMessage());
 			return null;
 		}
 	}

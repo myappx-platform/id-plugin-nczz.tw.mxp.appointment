@@ -1,27 +1,31 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: iDempiere Appointment Management
-Bundle-SymbolicName: com.mxp.idempiere.appointments;singleton:=true
-Bundle-Version: 12.0.0.qualifier
-Bundle-Activator: com.mxp.appointments.AppointmentActivator
-Bundle-Vendor: MXP
+Bundle-Name: iDempiere Plugin : nczz.tw.mxp.appointment
+Bundle-SymbolicName: nczz.tw.mxp.appointment;singleton:=true
+Bundle-Version: 14.0.0.qualifier
+Bundle-Vendor: MXP; Ken Longnan <ken.longnan@gmail.com>
 Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-Activator: com.mxp.appointments.AppointmentActivator
 Web-ContextPath: appointment
 Jetty-Environment: ee8
 Eclipse-BundleShape: dir
 Bundle-ActivationPolicy: lazy
-Require-Bundle: org.adempiere.base;bundle-version="12.0.0",
- org.adempiere.ui.zk;bundle-version="12.0.0",
- org.adempiere.plugin.utils;bundle-version="12.0.0"
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version>=17))"
 Import-Package: javax.crypto,
  javax.crypto.spec,
  javax.servlet;version="3.1.0",
  javax.servlet.http;version="3.1.0",
+ org.adempiere.plugin.utils,
+ org.adempiere.webui.factory,
+ org.adempiere.webui.panel,
+ org.compiere.model,
+ org.compiere.util,
+ org.idempiere.ui.zk.annotation,
  org.osgi.framework;version="1.10.0",
  org.osgi.service.component.annotations;version="1.5.0",
  org.zkoss.zk.ui,
  org.zkoss.zk.ui.event,
  org.zkoss.zk.ui.util,
  org.zkoss.zul
-Service-Component: OSGI-INF/com.mxp.appointments.AppointmentActivator.xml
-Automatic-Module-Name: com.mxp.idempiere.appointments
+Service-Component: OSGI-INF/*.xml
+Automatic-Module-Name: nczz.tw.mxp.appointment

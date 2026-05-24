@@ -9,52 +9,51 @@ INSERT INTO AD_Element (AD_Element_ID, AD_Client_ID, AD_Org_ID, IsActive, Create
   ColumnName, Name, PrintName, Description, EntityType, AD_Element_UU)
 SELECT 1000100, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   'X_AppointmentStatus', 'Appointment Status', 'Appointment Status',
-  'Appointment lifecycle status', 'U', 'mxp-appt-elem-status'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Element WHERE AD_Element_UU = 'mxp-appt-elem-status');
+  'Appointment lifecycle status', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Element WHERE AD_Element_ID = 1000100);
 
 -- 1. Reference: X_AppointmentStatus (ID=1000100)
 INSERT INTO AD_Reference (AD_Reference_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   Name, Description, ValidationType, EntityType, AD_Reference_UU)
 SELECT 1000100, 0, 0, 'Y', NOW(), 100, NOW(), 100,
-  'X_AppointmentStatus', 'Appointment scheduling status', 'L', 'U',
-  'mxp-appt-ref-status-001'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Reference WHERE AD_Reference_UU = 'mxp-appt-ref-status-001');
+  'X_AppointmentStatus', 'Appointment scheduling status', 'L', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Reference WHERE AD_Reference_ID = 1000100);
 
 -- 2. Reference List entries
 INSERT INTO AD_Ref_List (AD_Ref_List_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   AD_Reference_ID, Value, Name, Description, EntityType, AD_Ref_List_UU)
-SELECT 1000100, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'SCH', '預約中', '#FBBF24', 'U', 'mxp-appt-reflist-sch'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_UU = 'mxp-appt-reflist-sch');
+SELECT 1000100, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'SCH', '預約中', '#FBBF24', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_ID = 1000100);
 
 INSERT INTO AD_Ref_List (AD_Ref_List_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   AD_Reference_ID, Value, Name, Description, EntityType, AD_Ref_List_UU)
-SELECT 1000101, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'CFM', '已確認', '#3B82F6', 'U', 'mxp-appt-reflist-cfm'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_UU = 'mxp-appt-reflist-cfm');
+SELECT 1000101, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'CFM', '已確認', '#3B82F6', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_ID = 1000101);
 
 INSERT INTO AD_Ref_List (AD_Ref_List_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   AD_Reference_ID, Value, Name, Description, EntityType, AD_Ref_List_UU)
-SELECT 1000102, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'CHK', '已到場', '#10B981', 'U', 'mxp-appt-reflist-chk'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_UU = 'mxp-appt-reflist-chk');
+SELECT 1000102, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'CHK', '已到場', '#10B981', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_ID = 1000102);
 
 INSERT INTO AD_Ref_List (AD_Ref_List_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   AD_Reference_ID, Value, Name, Description, EntityType, AD_Ref_List_UU)
-SELECT 1000103, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'INP', '進行中', '#F97316', 'U', 'mxp-appt-reflist-inp'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_UU = 'mxp-appt-reflist-inp');
+SELECT 1000103, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'INP', '進行中', '#F97316', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_ID = 1000103);
 
 INSERT INTO AD_Ref_List (AD_Ref_List_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   AD_Reference_ID, Value, Name, Description, EntityType, AD_Ref_List_UU)
-SELECT 1000104, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'DON', '已完成', '#9CA3AF', 'U', 'mxp-appt-reflist-don'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_UU = 'mxp-appt-reflist-don');
+SELECT 1000104, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'DON', '已完成', '#9CA3AF', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_ID = 1000104);
 
 INSERT INTO AD_Ref_List (AD_Ref_List_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   AD_Reference_ID, Value, Name, Description, EntityType, AD_Ref_List_UU)
-SELECT 1000105, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'ABS', '未到', '#EF4444', 'U', 'mxp-appt-reflist-abs'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_UU = 'mxp-appt-reflist-abs');
+SELECT 1000105, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'ABS', '未到', '#EF4444', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_ID = 1000105);
 
 INSERT INTO AD_Ref_List (AD_Ref_List_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   AD_Reference_ID, Value, Name, Description, EntityType, AD_Ref_List_UU)
-SELECT 1000106, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'CXL', '取消', '#D1D5DB', 'U', 'mxp-appt-reflist-cxl'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_UU = 'mxp-appt-reflist-cxl');
+SELECT 1000106, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000100, 'CXL', '取消', '#D1D5DB', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_ID = 1000106);
 
 -- 3. Column: X_AppointmentStatus on S_ResourceAssignment (AD_Table_ID=485)
 INSERT INTO AD_Column (AD_Column_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
@@ -68,8 +67,8 @@ SELECT 1000200, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   17, 1000100,
   3, 'SCH', 'N', 'Y', 'Y',
   'N', 'Y', 'Y', 'N', 'N', 'N', 'N',
-  'U', 'mxp-appt-col-status', 0, 'N', 'N', 'N', 'N', 'N'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_UU = 'mxp-appt-col-status');
+  'U', Generate_UUID(), 0, 'N', 'N', 'N', 'N', 'N'
+WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_ID = 1000200);
 
 -- 4. Column: C_BPartner_ID on S_ResourceAssignment (Table Direct=19, AD_Element_ID=187)
 INSERT INTO AD_Column (AD_Column_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
@@ -83,15 +82,15 @@ SELECT 1000201, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   19,
   10, 'N', 'Y', 'Y',
   'N', 'Y', 'Y', 'N', 'N', 'N', 'N',
-  'U', 'mxp-appt-col-bpartner', 0, 'N', 'N', 'N', 'N', 'N'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_UU = 'mxp-appt-col-bpartner');
+  'U', Generate_UUID(), 0, 'N', 'N', 'N', 'N', 'N'
+WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Table_ID = 485 AND ColumnName = 'C_BPartner_ID');
 
 -- 4b. AD_Element for X_Color
 INSERT INTO AD_Element (AD_Element_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   ColumnName, Name, PrintName, Description, EntityType, AD_Element_UU)
 SELECT 1000101, 0, 0, 'Y', NOW(), 100, NOW(), 100,
-  'X_Color', 'Color', 'Color', 'Hex color code', 'U', 'mxp-appt-elem-color'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Element WHERE AD_Element_UU = 'mxp-appt-elem-color');
+  'X_Color', 'Color', 'Color', 'Hex color code', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Element WHERE AD_Element_ID = 1000101);
 
 -- 4c. AD_Column: X_Color on S_Resource (AD_Table_ID=487, String type=10)
 INSERT INTO AD_Column (AD_Column_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
@@ -105,16 +104,16 @@ SELECT 1000202, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   10,
   7, 'N', 'Y', 'Y',
   'N', 'Y', 'Y', 'N', 'N', 'N', 'N',
-  'U', 'mxp-appt-col-color', 0, 'N', 'N', 'N', 'N', 'N'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_UU = 'mxp-appt-col-color');
+  'U', Generate_UUID(), 0, 'N', 'N', 'N', 'N', 'N'
+WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_ID = 1000202);
 
 -- 4d. AD_Element for X_AppointmentService
 INSERT INTO AD_Element (AD_Element_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   ColumnName, Name, PrintName, Description, EntityType, AD_Element_UU)
 SELECT 1000102, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   'X_AppointmentService', 'Appointment Service', 'Appointment Service',
-  'Service type code for this appointment', 'U', 'mxp-appt-elem-service'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Element WHERE AD_Element_UU = 'mxp-appt-elem-service');
+  'Service type code for this appointment', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Element WHERE AD_Element_ID = 1000102);
 
 -- 4e. AD_Column: X_AppointmentService on S_ResourceAssignment (AD_Table_ID=485, String=10)
 INSERT INTO AD_Column (AD_Column_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
@@ -128,16 +127,16 @@ SELECT 1000203, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   10,
   40, 'N', 'Y', 'Y',
   'N', 'Y', 'Y', 'N', 'N', 'N', 'N',
-  'U', 'mxp-appt-col-service', 0, 'N', 'N', 'N', 'N', 'N'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_UU = 'mxp-appt-col-service');
+  'U', Generate_UUID(), 0, 'N', 'N', 'N', 'N', 'N'
+WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_ID = 1000203);
 
 -- 4f. AD_Element for X_GroupID
 INSERT INTO AD_Element (AD_Element_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   ColumnName, Name, PrintName, Description, EntityType, AD_Element_UU)
 SELECT 1000103, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   'X_GroupID', 'Group ID', 'Group ID',
-  'UUID linking grouped resource assignments', 'U', 'mxp-appt-elem-groupid'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Element WHERE AD_Element_UU = 'mxp-appt-elem-groupid');
+  'UUID linking grouped resource assignments', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Element WHERE AD_Element_ID = 1000103);
 
 -- 4g. AD_Column: X_GroupID on S_ResourceAssignment (AD_Table_ID=485, String=10)
 INSERT INTO AD_Column (AD_Column_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
@@ -151,16 +150,16 @@ SELECT 1000204, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   10,
   36, 'N', 'Y', 'Y',
   'N', 'Y', 'Y', 'N', 'N', 'N', 'N',
-  'U', 'mxp-appt-col-groupid', 0, 'N', 'N', 'N', 'N', 'N'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_UU = 'mxp-appt-col-groupid');
+  'U', Generate_UUID(), 0, 'N', 'N', 'N', 'N', 'N'
+WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_ID = 1000204);
 
 -- 4h. AD_Element for X_Notes
 INSERT INTO AD_Element (AD_Element_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   ColumnName, Name, PrintName, Description, EntityType, AD_Element_UU)
 SELECT 1000104, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   'X_Notes', 'Notes', 'Notes',
-  'Appointment notes', 'U', 'mxp-appt-elem-notes'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Element WHERE AD_Element_UU = 'mxp-appt-elem-notes');
+  'Appointment notes', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Element WHERE AD_Element_ID = 1000104);
 
 -- 4i. AD_Column: X_Notes on S_ResourceAssignment (AD_Table_ID=485, Text=14)
 INSERT INTO AD_Column (AD_Column_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
@@ -174,8 +173,8 @@ SELECT 1000205, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   14,
   2000, 'N', 'Y', 'Y',
   'N', 'Y', 'Y', 'N', 'N', 'N', 'N',
-  'U', 'mxp-appt-col-notes', 0, 'N', 'N', 'N', 'N', 'N'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_UU = 'mxp-appt-col-notes');
+  'U', Generate_UUID(), 0, 'N', 'N', 'N', 'N', 'N'
+WHERE NOT EXISTS (SELECT 1 FROM AD_Column WHERE AD_Column_ID = 1000205);
 
 -- 5. DB columns — created by Java syncColumns() after AD_Column INSERT
 -- (Do NOT use ALTER TABLE here — iDempiere's DB.executeUpdateEx doesn't handle DDL properly.
@@ -201,42 +200,41 @@ INSERT INTO AD_Form (AD_Form_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, Cre
   Name, Description, Classname, IsBetaFunctionality, AccessLevel, EntityType, AD_Form_UU)
 SELECT 1000100, 0, 0, 'Y', NOW(), 100, NOW(), 100,
   '預約管理', 'Appointment Management Calendar', 'com.mxp.appointments.AppointmentFormController',
-  'N', '3', 'U', 'mxp-appt-form-001'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Form WHERE AD_Form_UU = 'mxp-appt-form-001');
+  'N', '3', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Form WHERE AD_Form_ID = 1000100);
 
 -- 7. AD_Menu: 預約管理 (Action=X means Form)
 INSERT INTO AD_Menu (AD_Menu_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   Name, Description, IsSummary, IsSOTrx, IsReadOnly, Action, AD_Form_ID, EntityType, AD_Menu_UU)
 SELECT 1000100, 0, 0, 'Y', NOW(), 100, NOW(), 100,
-  '預約管理', 'Appointment Management Calendar', 'N', 'N', 'N', 'X', 1000100, 'U', 'mxp-appt-menu-001'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Menu WHERE AD_Menu_UU = 'mxp-appt-menu-001');
+  '預約管理', 'Appointment Management Calendar', 'N', 'N', 'N', 'X', 1000100, 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Menu WHERE AD_Menu_ID = 1000100);
 
 -- 8. AD_TreeNodeMM: add menu item under Partner Relations folder (Node 263)
 INSERT INTO AD_TreeNodeMM (AD_Tree_ID, Node_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   Parent_ID, SeqNo, AD_TreeNodeMM_UU)
 SELECT 10, 1000100, 0, 0, 'Y', NOW(), 100, NOW(), 100,
-  263, 0, 'mxp-appt-treenode-001'
-WHERE NOT EXISTS (SELECT 1 FROM AD_TreeNodeMM WHERE AD_TreeNodeMM_UU = 'mxp-appt-treenode-001');
+  263, 0, Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_TreeNodeMM WHERE AD_Tree_ID = 10 AND Node_ID = 1000100);
 
 -- 9. AD_Form_Access: grant access to GardenWorld Admin role (102)
 INSERT INTO AD_Form_Access (AD_Form_ID, AD_Role_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   IsReadWrite, AD_Form_Access_UU)
 SELECT 1000100, 102, 11, 0, 'Y', NOW(), 100, NOW(), 100,
-  'Y', 'mxp-appt-formaccess-001'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Form_Access WHERE AD_Form_Access_UU = 'mxp-appt-formaccess-001');
+  'Y', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Form_Access WHERE AD_Form_ID = 1000100 AND AD_Role_ID = 102);
 
 -- 10. AD_Reference: X_AppointmentService (service presets, manageable from iDempiere UI)
 INSERT INTO AD_Reference (AD_Reference_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   Name, Description, ValidationType, EntityType, AD_Reference_UU)
 SELECT 1000101, 0, 0, 'Y', NOW(), 100, NOW(), 100,
-  'X_AppointmentService', 'Appointment service presets (Name=display, Description=minutes)', 'L', 'U',
-  'mxp-appt-ref-service-001'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Reference WHERE AD_Reference_UU = 'mxp-appt-ref-service-001');
+  'X_AppointmentService', 'Appointment service presets (Name=display, Description=minutes)', 'L', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Reference WHERE AD_Reference_ID = 1000101);
 
 INSERT INTO AD_Ref_List (AD_Ref_List_ID, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   AD_Reference_ID, Value, Name, Description, EntityType, AD_Ref_List_UU)
-SELECT 1000110, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000101, 'CONSULT', '諮詢', '15', 'U', 'mxp-appt-svc-consult'
-WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_UU = 'mxp-appt-svc-consult');
+SELECT 1000110, 0, 0, 'Y', NOW(), 100, NOW(), 100, 1000101, 'CONSULT', '諮詢', '15', 'U', Generate_UUID()
+WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_ID = 1000110);
 
 -- (Service presets are managed from the SPA's Service Manager. No industry-specific defaults here.)
 
@@ -244,7 +242,7 @@ WHERE NOT EXISTS (SELECT 1 FROM AD_Ref_List WHERE AD_Ref_List_UU = 'mxp-appt-svc
 INSERT INTO AD_Menu_Trl (AD_Menu_ID, AD_Language, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   Name, Description, IsTranslated, AD_Menu_Trl_UU)
 SELECT 1000100, l.AD_Language, 0, 0, 'Y', NOW(), 100, NOW(), 100,
-  '預約管理', 'Appointment Management Calendar', 'Y', 'mxp-appt-menutrl-' || l.AD_Language
+  '預約管理', 'Appointment Management Calendar', 'Y', Generate_UUID()
 FROM AD_Language l
 WHERE l.IsActive = 'Y' AND l.IsSystemLanguage = 'Y'
 AND NOT EXISTS (SELECT 1 FROM AD_Menu_Trl t WHERE t.AD_Menu_ID = 1000100 AND t.AD_Language = l.AD_Language);
@@ -252,7 +250,7 @@ AND NOT EXISTS (SELECT 1 FROM AD_Menu_Trl t WHERE t.AD_Menu_ID = 1000100 AND t.A
 INSERT INTO AD_Form_Trl (AD_Form_ID, AD_Language, AD_Client_ID, AD_Org_ID, IsActive, Created, CreatedBy, Updated, UpdatedBy,
   Name, Description, Help, IsTranslated, AD_Form_Trl_UU)
 SELECT 1000100, l.AD_Language, 0, 0, 'Y', NOW(), 100, NOW(), 100,
-  '預約管理', 'Appointment Management Calendar', NULL, 'Y', 'mxp-appt-formtrl-' || l.AD_Language
+  '預約管理', 'Appointment Management Calendar', NULL, 'Y', Generate_UUID()
 FROM AD_Language l
 WHERE l.IsActive = 'Y' AND l.IsSystemLanguage = 'Y'
 AND NOT EXISTS (SELECT 1 FROM AD_Form_Trl t WHERE t.AD_Form_ID = 1000100 AND t.AD_Language = l.AD_Language);
